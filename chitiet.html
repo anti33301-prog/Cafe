@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên hệ - Café LONG THÀNH</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .contact-page {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+            /* Sử dụng lại nền chung nhưng làm tối hơn để nổi bật form */
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('OIP (1).jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .contact-form-wrapper {
+            width: 100%;
+            max-width: 600px;
+            background: #fff;
+            padding: 4rem;
+            border-radius: 3rem;
+            box-shadow: 0 1rem 3rem rgba(0,0,0,0.5);
+        }
+
+        .contact-form-wrapper h2 {
+            font-size: 2.5rem;
+            color: var(--black);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .input-box-custom {
+            margin-bottom: 2rem;
+        }
+
+        .input-box-custom input, 
+        .input-box-custom textarea {
+            width: 100%;
+            padding: 1.5rem 2.5rem;
+            font-size: 1.6rem;
+            border: 1px solid #d1d1d1;
+            border-radius: 5rem; /* Bo tròn cực mạnh giống ảnh mẫu */
+            color: #333;
+            text-transform: none;
+        }
+
+        .input-box-custom textarea {
+            border-radius: 2rem;
+            height: 15rem;
+            resize: none;
+        }
+
+        .btn-submit-orange {
+            background: #f2814b; /* Màu cam giống ảnh bạn gửi */
+            color: #fff;
+            font-size: 2rem;
+            font-weight: bold;
+            padding: 1.2rem 4rem;
+            border-radius: 5rem;
+            cursor: pointer;
+            transition: 0.3s linear;
+            border: none;
+        }
+
+        .btn-submit-orange:hover {
+            background: var(--main-color);
+            letter-spacing: 0.1rem;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 2rem;
+            font-size: 1.6rem;
+            color: var(--main-color);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+ <body>
+    <div class="contact-page">
+        <div class="contact-form-wrapper">
+            <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Quay về trang chủ</a>
+            
+            <form id="contact-form">
+                <div class="input-box-custom">
+                    <input type="text" id="name" placeholder="Tên của bạn" required>
+                </div>
+                <div class="input-box-custom">
+                    <input type="email" id="email" placeholder="Email của bạn" required>
+                </div>
+                <div class="input-box-custom">
+                    <input type="text" id="phone" placeholder="Số điện thoại của bạn" required>
+                </div>
+                <div class="input-box-custom">
+                    <textarea id="message" placeholder="Nội dung"></textarea>
+                </div>
+                <button type="submit" class="btn-submit-orange">GỬI</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="chitiet.js"></script>
+</body>
+</html>

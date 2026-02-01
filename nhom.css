@@ -1,0 +1,198 @@
+:root {
+    --main-color: #d3ad7f;
+    --black: #13131a;
+    --gold: #ffd700;
+    --sky-blue: #87CEEB;
+}
+
+body {
+    margin: 0;
+    overflow-x: hidden;
+    font-family: 'Arial', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* BACKGROUND BÃI BIỂN */
+.beach-background {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(to bottom, #2980b9, #6dd5fa, #ffffff);
+    z-index: -1;
+}
+
+/* MẶT TRỜI */
+.sun {
+    position: absolute;
+    top: 50px; right: 100px;
+    width: 80px; height: 80px;
+    background: #f1c40f;
+    border-radius: 50%;
+    box-shadow: 0 0 40px #f1c40f;
+}
+
+/* CÂY DỪA ĐUNG ĐƯA */
+.palm-tree {
+    position: absolute;
+    bottom: 0; left: 50px;
+    z-index: 1;
+}
+
+.tree-trunk {
+    width: 20px; height: 150px;
+    background: #795548;
+    border-radius: 10px;
+}
+
+.leaves {
+    position: absolute;
+    top: -20px; left: -40px;
+    animation: sway 3s ease-in-out infinite;
+}
+
+.leaf {
+    position: absolute;
+    width: 100px; height: 30px;
+    background: #2e7d32;
+    border-radius: 50% 0 50% 0;
+}
+
+.leaf-1 { transform: rotate(0deg); }
+.leaf-2 { transform: rotate(120deg); top: 20px; }
+.leaf-3 { transform: rotate(240deg); top: 20px; left: -20px; }
+
+@keyframes sway {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+
+/* CHIM BAY */
+.bird {
+    position: absolute;
+    font-size: 20px;
+    color: #333;
+    animation: fly 15s linear infinite;
+}
+
+@keyframes fly {
+    from { left: -50px; top: 100px; }
+    to { left: 110%; top: 50px; }
+}
+
+/* SÓNG BIỂN */
+.ocean {
+    position: absolute;
+    bottom: 0; width: 100%;
+    height: 100px; background: #3498db;
+    opacity: 0.8;
+}
+
+/* NỘI DUNG TEAM */
+.team-section {
+    z-index: 10;
+    text-align: center;
+    padding: 2rem;
+    background: rgba(19, 19, 26, 0.7); /* Nền tối trong suốt để thấy biển */
+    border-radius: 20px;
+    margin: 20px;
+}
+
+.heading { color: #fff; font-size: 4rem; text-transform: uppercase; margin-bottom: 3rem;}
+.heading span { color: var(--main-color); }
+
+.team-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.member-card {
+    background: rgba(30, 30, 38, 0.9);
+    border: .1rem solid rgba(255,255,255,.1);
+    padding: 3rem; width: 28rem;
+    border-radius: 1rem; transition: .4s;
+    position: relative;
+}
+
+.member-card.leader {
+    border: .2rem solid var(--gold);
+    box-shadow: 0 0 20px var(--gold);
+}
+
+.icon-user { font-size: 5rem; color: var(--main-color); margin-bottom: 1.5rem; }
+.member-card h3 { color: #fff; font-size: 2.2rem; }
+.member-card p { color: #ccc; font-size: 1.6rem; }
+
+.btn-back {
+    display: inline-block;
+    background: var(--main-color);
+    color: #fff; padding: 1.2rem 3rem;
+    font-size: 1.8rem; text-decoration: none; border-radius: .5rem;
+}
+
+/* Member description and details */
+.member-desc {
+    color: #e6d8c2;
+    font-size: 1.5rem;
+    margin-top: 0.8rem;
+    margin-bottom: 1rem;
+}
+.member-details {
+    margin-top: 0.4rem;
+    text-align: left;
+}
+.member-details summary {
+    list-style: none;
+    cursor: pointer;
+    background: rgba(255,255,255,0.06);
+    color: #fff;
+    padding: .6rem 1rem;
+    border-radius: .5rem;
+    font-weight: 600;
+    display: inline-block;
+}
+.member-details[open] summary {
+    background: rgba(255,255,255,0.12);
+}
+.member-details ul {
+    margin: .8rem 0 0 1.2rem;
+    color: #ddd;
+    font-size: 1.5rem;
+}
+
+/* Note for each member */
+.member-note {
+    color: #f5e6d3;
+    font-size: 1.4rem;
+    margin-top: 0.6rem;
+    background: rgba(0, 0, 0, 0.12);
+    padding: .4rem .8rem;
+    border-radius: .4rem;
+}
+
+/* Hide full info by default; show on hover (desktop) or .show (mobile/tap) */
+.member-info {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height .35s ease, opacity .25s ease, transform .25s ease;
+    transform: translateY(-6px);
+    pointer-events: none;
+}
+.member-card:hover .member-info,
+.member-card.show .member-info,
+.member-card:focus-within .member-info {
+    max-height: 400px;
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* Slightly reduce spacing when info hidden to only show name and image */
+.member-card h3 { margin-bottom: .6rem; }
+.member-card .member-img { margin-bottom: .6rem; }
